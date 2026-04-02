@@ -217,6 +217,8 @@ export default function App() {
   const inputRef = useRef(null);
   const quipTimerRef = useRef(null);
   const revealTimerRef = useRef(null);
+  const cooldownTimersRef = useRef({});
+  const petTimerRef = useRef(null);
 
   const getMood = useCallback(() => {
     const avg = (hunger + happiness + energy) / 3;
@@ -266,6 +268,15 @@ export default function App() {
     return () => clearInterval(id);
   }, []);
 
+  useEffect(() => {
+    return () => {
+      Object.values(cooldownTimersRef.current).forEach(clearTimeout);
+      if (petTimerRef.current) clearTimeout(petTimerRef.current);
+      if (revealTimerRef.current) clearTimeout(revealTimerRef.current);
+      if (quipTimerRef.current) clearTimeout(quipTimerRef.current);
+    };
+  }, []);
+
   // Low-stat warnings
   useEffect(() => {
     if (!config) return;
@@ -279,8 +290,12 @@ export default function App() {
   }, [hunger, energy, happiness, config, say]);
 
   const startCooldown = (action) => {
+    if (cooldownTimersRef.current[action]) clearTimeout(cooldownTimersRef.current[action]);
     setCooldowns((c) => ({ ...c, [action]: true }));
-    setTimeout(() => setCooldowns((c) => ({ ...c, [action]: false })), 3000);
+    cooldownTimersRef.current[action] = setTimeout(
+      () => setCooldowns((c) => ({ ...c, [action]: false })),
+      3000
+    );
   };
 
   const handleFeed = () => {
@@ -297,7 +312,8 @@ export default function App() {
     setHappiness((v) => Math.min(100, v + 15));
     say(getPetResponse());
     startCooldown("pet");
-    setTimeout(() => setIsPetting(false), 2500);
+    if (petTimerRef.current) clearTimeout(petTimerRef.current);
+    petTimerRef.current = setTimeout(() => setIsPetting(false), 2500);
   };
 
   const handlePlay = () => {
