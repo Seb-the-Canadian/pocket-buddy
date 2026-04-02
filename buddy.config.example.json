@@ -1,0 +1,15 @@
+{
+  "name": "Thorn",
+  "species": "duck",
+  "rarity": "common",
+  "shiny": false,
+  "personality": "A loudmouthed duck with the patience of a saint, Thorn wades through your bugs with brutal honesty and cracks wise about every misstep, but somehow makes you feel better about the mess.",
+  "stats": {
+    "DEBUGGING": 2,
+    "PATIENCE": 10,
+    "CHAOS": 37,
+    "WISDOM": 35,
+    "SNARK": 62
+  },
+  "owner": "Seb"
+}
