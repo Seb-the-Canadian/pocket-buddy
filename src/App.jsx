@@ -123,7 +123,7 @@ function StatBar({ value, max = 100 }) {
 }
 
 function BuddyStatRow({ label, value, max = 100 }) {
-  const filled = Math.round((value / max) * 10);
+  const filled = Math.max(0, Math.min(10, Math.round((value / max) * 10)));
   const bar = "█".repeat(filled) + "░".repeat(10 - filled);
   return (
     <div
