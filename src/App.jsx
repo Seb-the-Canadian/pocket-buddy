@@ -20,9 +20,16 @@ import DEFAULT_CONFIG from "../buddy.config.example.json";
 function useConfig() {
   const [config, setConfig] = useState(null);
   useEffect(() => {
-    // Try loading buddy.config.json first, fall back to example
+    const validate = (cfg) => {
+      if (!cfg || typeof cfg !== "object") return DEFAULT_CONFIG;
+      if (!cfg.name || !cfg.species || !cfg.rarity || !cfg.personality) return DEFAULT_CONFIG;
+      if (!cfg.stats || typeof cfg.stats !== "object") return DEFAULT_CONFIG;
+      return cfg;
+    };
+
     fetch("/buddy.config.json")
       .then((r) => (r.ok ? r.json() : DEFAULT_CONFIG))
+      .then((cfg) => validate(cfg))
       .then(setConfig)
       .catch(() => setConfig(DEFAULT_CONFIG));
   }, []);
