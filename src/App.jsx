@@ -24,6 +24,7 @@ function useConfig() {
       if (!cfg || typeof cfg !== "object") return DEFAULT_CONFIG;
       if (!cfg.name || !cfg.species || !cfg.rarity || !cfg.personality) return DEFAULT_CONFIG;
       if (!cfg.stats || typeof cfg.stats !== "object") return DEFAULT_CONFIG;
+      if (!Object.values(cfg.stats).every((v) => typeof v === "number")) return DEFAULT_CONFIG;
       return cfg;
     };
 
