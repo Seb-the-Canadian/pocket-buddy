@@ -1,5 +1,5 @@
 {
-  "name": "buddy-companion",
+  "name": "pocket-buddy",
   "version": "1.0.0",
   "description": "A mobile-friendly Tamagotchi companion for your Claude Code Buddy. Self-hostable, API-powered, open source.",
   "type": "module",

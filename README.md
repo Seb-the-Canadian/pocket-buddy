@@ -1,4 +1,4 @@
-# Buddy Companion
+# Pocket Buddy
 
 A mobile-friendly Tamagotchi interface for your [Claude Code Buddy](https://docs.anthropic.com). Self-hostable, API-powered, open source.
 
@@ -109,8 +109,8 @@ The included `Dockerfile` runs a multi-stage build and serves via nginx as a non
 
 ```bash
 npm run build
-docker build -t buddy-companion .
-docker run -d -p 3000:8080 buddy-companion
+docker build -t pocket-buddy .
+docker run -d -p 3000:8080 pocket-buddy
 ```
 
 ## Talk Feature (API-Powered Conversation)
@@ -127,7 +127,7 @@ The app never stores or transmits your API key client-side. See [Anthropic's API
 ## Architecture
 
 ```
-buddy-companion/
+pocket-buddy/
 ├── index.html                    # Entry point (PWA-ready meta tags)
 ├── buddy.config.example.json     # Copy to buddy.config.json
 ├── vite.config.js
