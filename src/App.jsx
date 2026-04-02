@@ -356,8 +356,8 @@ export default function App() {
       }
     } finally {
       clearTimeout(timeoutId);
+      setIsLoading(false);
     }
-    setIsLoading(false);
   };
 
   if (!config) {
