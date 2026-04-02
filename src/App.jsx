@@ -411,6 +411,7 @@ export default function App() {
         padding: "20px 16px",
         fontFamily: "var(--font-mono)",
         boxSizing: "border-box",
+        width: "100%",
         maxWidth: "420px",
         margin: "0 auto",
       }}
@@ -577,6 +578,7 @@ export default function App() {
         <div style={{ width: "100%", display: "flex", gap: "8px", marginBottom: "16px" }}>
           <input
             ref={inputRef}
+            aria-label={`Message to ${config.name}`}
             value={chatInput}
             onChange={(e) => setChatInput(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleTalk()}
@@ -594,6 +596,7 @@ export default function App() {
             }}
           />
           <button
+            aria-label="Send message"
             onClick={handleTalk}
             disabled={isLoading || !chatInput.trim()}
             style={{
